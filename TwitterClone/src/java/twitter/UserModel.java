@@ -3,6 +3,7 @@ package twitter;
 import java.sql.Connection;
 import java.sql.Statement;
 import java.sql.ResultSet;
+import java.sql.PreparedStatement;
 import java.util.ArrayList;
 
 public class UserModel {
@@ -29,6 +30,49 @@ public class UserModel {
     }
     
     public static void addUser(User user){
-        
+        try {
+            Connection connection = DatabaseConnection.getConnection();
+            String query = "insert into user ( username, password ) "
+                + " values ( ?, ? )";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, user.getUsername());
+            statement.setString(2, user.getPassword());
+            statement.execute();
+            statement.close();
+            connection.close(); 
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
+    }
+    
+    public static void updateUser(User user){
+        try {
+            Connection connection = DatabaseConnection.getConnection();
+            String query = "update user set username = ? , password = ? "
+                + " where id = ? ";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, user.getUsername());
+            statement.setString(2, user.getPassword());
+            statement.setInt(3, user.getId());
+            statement.execute();
+            statement.close();
+            connection.close(); 
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
+    }
+    
+    public static void deleteUser(User user){
+        try {
+            Connection connection = DatabaseConnection.getConnection();
+            String query = "delete from user where id = ? ";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setInt(1, user.getId());
+            statement.execute();
+            statement.close();
+            connection.close(); 
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
     }
 }

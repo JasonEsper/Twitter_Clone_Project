@@ -10,11 +10,69 @@ import javax.servlet.http.HttpServletResponse;
 public class Twitter extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-                ArrayList<User> users = UserModel.getUsers();
-                request.setAttribute("users", users);
-                String url = "/users.jsp";
-                getServletContext().getRequestDispatcher(url).forward(request, response);
-    }
+                String action = request.getParameter("action");
+                if(action == null){
+                    action = "listUsers";
+                }
+                if(action.equalsIgnoreCase("listUsers")){ 
+                    ArrayList<User> users = UserModel.getUsers();
+                    request.setAttribute("users", users);
+                    String url = "/users.jsp";
+                    getServletContext().getRequestDispatcher(url).forward(request, response);
+                } else if(action.equalsIgnoreCase("createUser")){
+                    String username = request.getParameter("username");
+                    String password = request.getParameter("password");
+                    if (username == null || password == null){
+                        String error = "Missing username or password.";
+                        request.setAttribute("error", error);
+                        String url = "/error.jsp";
+                        getServletContext().getRequestDispatcher(url).forward(request, response);
+                    }
+                    try{
+                    String hashedPassword = toHexString(getSHA(password));
+                    User user = new User(0, username, hashedPassword);
+                    UserModel.addUser(user);
+                    response.sendRedirect("Twitter");
+                    
+                    } catch (Exception ex) {
+                        System.out.println(ex);
+                    } 
+                } else if(action.equalsIgnoreCase("updateUser")){
+                    String id = request.getParameter("id");
+                    String username = request.getParameter("username");
+                    String password = request.getParameter("password");
+                    if (id == null || username == null || password == null){
+                        String error = "Missing ID, username, or password.";
+                        request.setAttribute("error", error);
+                        String url = "/error.jsp";
+                        getServletContext().getRequestDispatcher(url).forward(request, response);
+                    }
+                    try{
+                    String hashedPassword = toHexString(getSHA(password));
+                    User user = new User(Integer.parseInt(id), username, hashedPassword);
+                    UserModel.updateUser(user);
+                    response.sendRedirect("Twitter");
+                    
+                    } catch (Exception ex) {
+                        System.out.println(ex);
+                    }
+                } else if(action.equalsIgnoreCase("deleteUser")){
+                    String id = request.getParameter("id");
+                    if (id == null){
+                        String error = "No ID entered.";
+                        request.setAttribute("error", error);
+                        String url = "/error.jsp";
+                        getServletContext().getRequestDispatcher(url).forward(request, response);
+                    }
+                    try{
+                   
+                    User user = new User(Integer.parseInt(id), "", "");
+                    UserModel.deleteUser(user);
+                    response.sendRedirect("Twitter");
+                    } catch (Exception ex) {
+                        System.out.println(ex);
+                    }
+                }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**
@@ -54,5 +112,9 @@ public class Twitter extends HttpServlet {
     public String getServletInfo() {
         return "Short description";
     }// </editor-fold>
-
+    
+    //those methods for hash here
+    //Around 35min in video.
+    
+    }
 }

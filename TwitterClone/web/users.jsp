@@ -22,6 +22,36 @@
                 <td><c:out value="${user.password}"/></td>
             </tr>
             </c:forEach>
-        </table>
+        </table
+        
+        <h2>Create User</h2>
+        <form action="Twitter" method="post">
+            <label>User Name</label>
+            <input type="text" name="username"/><br>
+            <label>Password</label>
+            <input type="password" name="password"/><br>
+            <input type="hidden" name="action" value="createUser"/>
+            <input type="submit" value="Create"/>
+        </form>
+        
+        <h2>Update User</h2>
+        <form action="Twitter" method="post">
+            <label>ID</label>
+            <input type="text" name="id"/><br>
+            <label>User Name</label>
+            <input type="text" name="username"/><br>
+            <label>Password</label>
+            <input type="password" name="password"/><br>
+            <input type="hidden" name="action" value="updateUser"/>
+            <input type="submit" value="Update"/>
+        </form>
+        
+        <h2>Delete User</h2>
+        <form action="Twitter" method="post">
+            <label>ID</label>
+            <input type="text" name="id"/><br>
+            <input type="hidden" name="action" value="deleteUser"/>
+            <input type="submit" value="Delete"/>
+        </form>
     </body>
 </html>
