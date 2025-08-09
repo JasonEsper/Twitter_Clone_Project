@@ -24,16 +24,6 @@
             </c:forEach>
         </table
         
-        <h2>Login</h2>
-        <form action="Twitter" method="post">
-            <label>User Name</label>
-            <input type="text" name="username"/><br>
-            <label>Password</label>
-            <input type="password" name="password"/><br>
-            <input type="hidden" name="action" value="login"/>
-            <input type="submit" value="Login"/>
-        </form>
-        
         <h2>Create User</h2>
         <form action="Twitter" method="post">
             <label>User Name</label>

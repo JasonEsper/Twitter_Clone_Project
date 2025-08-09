@@ -5,13 +5,19 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 import static twitter.Twitter.getSHA;
 import static twitter.Twitter.toHexString;
 
 public class Login extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-            if(action.equalsIgnoreCase("login")){
+            String action = request.getParameter("action");
+            
+            if (action == null){
+                String url = "/login.jsp";
+                    getServletContext().getRequestDispatcher(url).forward(request, response);
+            } else if (action.equalsIgnoreCase("login")){
                 String username = request.getParameter("username");
                 String password = request.getParameter("password");
                 if (username == null || password == null){
@@ -25,15 +31,38 @@ public class Login extends HttpServlet {
                     User user = new User(0, username, hashedPassword);
 
                     if(UserModel.login(user)){
-
-                    }
-
-                    response.sendRedirect("Twitter");
-                    } catch (Exception ex) {
+                        HttpSession session = request.getSession();
+                        session.setAttribute("username", username);
+                        response.sendRedirect("Twitter");
+                    } else {
+                        String ex = "Invalid username or password.";
                         System.out.println(ex);
                     }
+
+                } catch (Exception ex) {
+                        System.out.println(ex);
                 }
-    } //Stopped here at 15:26.
+            } else if(action.equalsIgnoreCase("register")){
+                    String username = request.getParameter("username");
+                    String password = request.getParameter("password");
+                    if (username == null || password == null){
+                        String error = "Missing username or password.";
+                        request.setAttribute("error", error);
+                        String url = "/error.jsp";
+                        getServletContext().getRequestDispatcher(url).forward(request, response);
+                    }
+                    try{
+                        String hashedPassword = toHexString(getSHA(password));
+                        User user = new User(0, username, hashedPassword);
+                        UserModel.addUser(user);
+                        HttpSession session = request.getSession();
+                        session.setAttribute("username", username);
+                        response.sendRedirect("Twitter");
+                    
+                    } catch (Exception ex) {
+                        System.out.println(ex);
+                    } 
+            }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**
@@ -73,5 +102,5 @@ public class Login extends HttpServlet {
     public String getServletInfo() {
         return "Short description";
     }// </editor-fold>
-
+    }
 }
