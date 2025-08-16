@@ -10,17 +10,14 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
-import javax.servlet.http.HttpSession;
 
 public class Twitter extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
                 String action = request.getParameter("action");
-                HttpSession session = request.getSession();
-                String sessionUsername = (String)session.getAttribute("username");
                 
-                if(sessionUsername == null){
-                    //Would be nice to have a message here.
+                if(!Login.ensureUserIsLoggedIn(request)){
+                    request.setAttribute("message", "You must login.");
                     response.sendRedirect("Login");
                     return;
                 }

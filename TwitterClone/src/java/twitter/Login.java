@@ -63,7 +63,15 @@ public class Login extends HttpServlet {
                         System.out.println(ex);
                     } 
             }
-
+    }
+    
+    public static boolean ensureUserIsLoggedIn(HttpServletRequest request){
+        HttpSession session = request.getSession();
+        String sessionUsername = (String)session.getAttribute("username");
+        
+        return sessionUsername != null;
+    }
+    
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**
      * Handles the HTTP <code>GET</code> method.
@@ -102,5 +110,5 @@ public class Login extends HttpServlet {
     public String getServletInfo() {
         return "Short description";
     }// </editor-fold>
-    }
+    
 }

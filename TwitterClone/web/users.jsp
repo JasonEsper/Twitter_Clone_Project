@@ -14,15 +14,15 @@
                 <th>ID</th>
                 <th>Username</th>
                 <th>Password Hash</th>
-            </tr
+            </tr>
             <c:forEach var="user" items="${users}">
             <tr>
-                <td><c:out value="${user.id}"/></td>
-                <td><c:out value="${user.username}"/></td>
-                <td><c:out value="${user.password}"/></td>
+                <td><c:out value="${user.id}" /></td>
+                <td><c:out value="${user.username}" /></td>
+                <td><c:out value="${user.password}" /></td>
             </tr>
             </c:forEach>
-        </table
+        </table>
         
         <h2>Create User</h2>
         <form action="Twitter" method="post">

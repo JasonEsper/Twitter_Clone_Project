@@ -6,9 +6,10 @@
         <title>Login</title>
     </head>
     <body>
+        <h2>${message}</h2>
         <h2>Login</h2>
         
-        <form action="Twitter" method="post">
+        <form action="Login" method="post">
             <label>User Name</label>
             <input type="text" name="username"/><br>
             <label>Password</label>
@@ -18,7 +19,7 @@
         </form>
         
         <h2>Register</h2>
-        <form action="Twitter" method="post">
+        <form action="Login" method="post">
             <label>User Name</label>
             <input type="text" name="username"/><br>
             <label>Password</label>
@@ -26,5 +27,5 @@
             <input type="hidden" name="action" value="register"/>
             <input type="submit" value="Register"/>
         </form>
-    </body> //Maybe add option to create a new user on this page.
+    </body>
 </html>
