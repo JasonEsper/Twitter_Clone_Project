@@ -5,6 +5,7 @@ import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 public class Profile extends HttpServlet {
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
@@ -15,6 +16,12 @@ public class Profile extends HttpServlet {
                     response.sendRedirect("Login");
                     return;
                 }
+                
+                HttpSession session = request.getSession();
+                String username = (String)session.getAttribute("username");
+                User user = UserModel.getUser(username);
+                
+                request.setAttribute("filename", user.getFilename());
 
         String url = "/profile.jsp";
         getServletContext().getRequestDispatcher(url).forward(request, response);

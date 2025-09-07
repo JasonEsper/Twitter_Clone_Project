@@ -15,12 +15,12 @@ public class UserModel {
                 + " where username = ? ";
             PreparedStatement statement = connection.prepareStatement(query);
             statement.setString(1, user.getUsername());
-            ResultSet results = statement.executeQuery();
+            ResultSet results = statement.executeQuery(); 
             
             String password = "";
             if (results.next()){
                 password = results.getString("password");
-            }
+            } 
             
             results.close();
             statement.close();
@@ -33,6 +33,33 @@ public class UserModel {
         }
     }
     
+    public static User getUser(String username){
+        User user = null;
+        
+        try {
+            Connection connection = DatabaseConnection.getConnection();
+            String query = "select id, username, password, filename from user "
+                + " where username = ? ";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setString(1, username);
+            ResultSet results = statement.executeQuery();
+            
+            while (results.next()){
+                int id = results.getInt("id");
+                String password = results.getString("password");
+                String filename = results.getString("filename");
+                
+                user = new User(id, username, password, filename);
+            }
+            results.close();
+            statement.close();
+            connection.close();
+        } catch (Exception ex){
+            System.out.println(ex);
+        }
+        return user;
+    }
+    
     public static ArrayList<User> getUsers(){
         ArrayList<User> users = new ArrayList<>();
         try {
@@ -43,7 +70,9 @@ public class UserModel {
                 int id = results.getInt("id");
                 String username = results.getString("username");
                 String password = results.getString("password");
-                User user = new User(id, username, password);
+                String filename = results.getString("filename");
+                
+                User user = new User(id, username, password, filename);
                 users.add(user);
             }
             results.close();

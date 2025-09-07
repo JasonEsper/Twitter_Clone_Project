@@ -16,8 +16,10 @@ public class Login extends HttpServlet {
             
             if (action == null){
                 String url = "/login.jsp";
-                    getServletContext().getRequestDispatcher(url).forward(request, response);
-            } else if (action.equalsIgnoreCase("login")){
+                getServletContext().getRequestDispatcher(url).forward(request, response);
+            } 
+            
+            else if (action.equalsIgnoreCase("login")){
                 String username = request.getParameter("username");
                 String password = request.getParameter("password");
                 if (username == null || password == null){
@@ -42,7 +44,9 @@ public class Login extends HttpServlet {
                 } catch (Exception ex) {
                         System.out.println(ex);
                 }
-            } else if(action.equalsIgnoreCase("register")){
+            } 
+            
+            else if(action.equalsIgnoreCase("register")){
                     String username = request.getParameter("username");
                     String password = request.getParameter("password");
                     if (username == null || password == null){

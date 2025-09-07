@@ -16,6 +16,10 @@
         <servlet-name>Upload</servlet-name>
         <servlet-class>twitter.Upload</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>GetImage</servlet-name>
+        <servlet-class>twitter.GetImage</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Twitter</servlet-name>
         <url-pattern>/Twitter</url-pattern>
@@ -31,6 +35,10 @@
     <servlet-mapping>
         <servlet-name>Upload</servlet-name>
         <url-pattern>/Upload</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>GetImage</servlet-name>
+        <url-pattern>/GetImage</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

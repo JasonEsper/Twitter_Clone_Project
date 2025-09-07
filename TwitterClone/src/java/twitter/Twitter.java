@@ -20,7 +20,7 @@ public class Twitter extends HttpServlet {
                     request.setAttribute("message", "You must login.");
                     response.sendRedirect("Login");
                     return;
-                }
+                } //Else needed here?
                 
                 if(action == null){
                     action = "listUsers";
@@ -31,7 +31,9 @@ public class Twitter extends HttpServlet {
                     request.setAttribute("users", users);
                     String url = "/users.jsp";
                     getServletContext().getRequestDispatcher(url).forward(request, response);
-                } else if(action.equalsIgnoreCase("createUser")){
+                } 
+                
+                else if(action.equalsIgnoreCase("createUser")){
                     String username = request.getParameter("username");
                     String password = request.getParameter("password");
                     if (username == null || password == null){
@@ -49,7 +51,9 @@ public class Twitter extends HttpServlet {
                     } catch (Exception ex) {
                         System.out.println(ex);
                     } 
-                } else if(action.equalsIgnoreCase("updateUser")){
+                } 
+                
+                else if(action.equalsIgnoreCase("updateUser")){
                     String id = request.getParameter("id");
                     String username = request.getParameter("username");
                     String password = request.getParameter("password");
@@ -68,7 +72,9 @@ public class Twitter extends HttpServlet {
                     } catch (Exception ex) {
                         System.out.println(ex);
                     }
-                } else if(action.equalsIgnoreCase("deleteUser")){
+                } 
+                
+                else if(action.equalsIgnoreCase("deleteUser")){
                     String id = request.getParameter("id");
                     if (id == null){
                         String error = "No ID entered.";
