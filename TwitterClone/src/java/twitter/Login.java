@@ -35,7 +35,7 @@ public class Login extends HttpServlet {
                     if(UserModel.login(user)){
                         HttpSession session = request.getSession();
                         session.setAttribute("username", username);
-                        response.sendRedirect("Twitter");
+                        response.sendRedirect("MainMenu");
                     } else {
                         String ex = "Invalid username or password.";
                         System.out.println(ex);
@@ -61,7 +61,7 @@ public class Login extends HttpServlet {
                         UserModel.addUser(user);
                         HttpSession session = request.getSession();
                         session.setAttribute("username", username);
-                        response.sendRedirect("Twitter");
+                        response.sendRedirect("MainMenu");
                     
                     } catch (Exception ex) {
                         System.out.println(ex);

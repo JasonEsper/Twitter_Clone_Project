@@ -9,8 +9,11 @@
     </head>
     <body>
         <h2>Welcome ${username}!</h2>
-        <img src="GetImage?username=${username}"/>
         
+        <c:if test="${(filename != null)}">
+            <img src="GetImage?username=${username}"/>
+        </c:if>
+            
         <h3>Upload a profile picture below.</h3>
     <form action="Upload" method="post" enctype="multipart/form-data">
         <div id="data">
