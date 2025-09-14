@@ -32,6 +32,14 @@
         <servlet-name>TweetModel</servlet-name>
         <servlet-class>twitter.TweetModel</servlet-class>
     </servlet>
+    <servlet>
+        <servlet-name>AllUsersPage</servlet-name>
+        <servlet-class>twitter.AllUsersPage</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>LikeTweet</servlet-name>
+        <servlet-class>twitter.LikeTweet</servlet-class>
+    </servlet>
     <servlet-mapping>
         <servlet-name>Twitter</servlet-name>
         <url-pattern>/Twitter</url-pattern>
@@ -63,6 +71,14 @@
     <servlet-mapping>
         <servlet-name>TweetModel</servlet-name>
         <url-pattern>/TweetModel</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AllUsersPage</servlet-name>
+        <url-pattern>/AllUsersPage</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>LikeTweet</servlet-name>
+        <url-pattern>/LikeTweet</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

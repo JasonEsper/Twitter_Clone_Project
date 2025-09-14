@@ -1,6 +1,7 @@
 package twitter;
 
 import java.io.IOException;
+import java.util.List;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -11,19 +12,16 @@ public class MainMenu extends HttpServlet {
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-        response.setContentType("text/html;charset=UTF-8");
-        
-        String action = request.getParameter("action");
 
         if(!Login.ensureUserIsLoggedIn(request)){
             request.setAttribute("message","You must login");
             response.sendRedirect("Login");
             return;
-            
-        } else {   
-            String url = "/mainMenu.jsp";
-            getServletContext().getRequestDispatcher(url).forward(request, response);
-        }
+        } 
+        List<Tweet> tweets = TweetModel.getTweets();
+        request.setAttribute("tweets", tweets);
+        response.setContentType("text/html;charset=UTF-8");
+        request.getRequestDispatcher("/mainMenu.jsp").forward(request, response);
    }
 
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">

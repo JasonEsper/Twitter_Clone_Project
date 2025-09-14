@@ -6,7 +6,7 @@
         <title>Something Went Wrong</title>
     </head>
     <body>
-        <h1>Hello World!</h1>
+        <h1>Something Went Wrong</h1>
         <p>Error: ${error}</p>
     </body>
 </html>

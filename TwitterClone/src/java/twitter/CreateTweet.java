@@ -15,14 +15,13 @@ public class CreateTweet extends HttpServlet {
             String action = request.getParameter("action");
             String text = request.getParameter("text");
         
-            if (action.equalsIgnoreCase("createTweet")) {            
-       
-//                if (text == null || "".equals(text)) {
-//                    String error = "Please enter text first!";
-//                    request.setAttribute("error", error);
-//                    String url = "/error.jsp";
-//                    getServletContext().getRequestDispatcher(url).forward(request, response);
-//                }
+            if (action.equalsIgnoreCase("createTweet")) {
+                if (text == null || "".equals(text)) {
+                    String error = "Please enter text first!";
+                    request.setAttribute("error", error);
+                    String url = "/error.jsp";
+                    getServletContext().getRequestDispatcher(url).forward(request, response);
+                }
 
                 try {              
                     HttpSession session = request.getSession();
@@ -33,14 +32,14 @@ public class CreateTweet extends HttpServlet {
 
                     TweetModel.addTweet(tweet);
 
-                    response.sendRedirect("mainMenu");
+                    response.sendRedirect(request.getContextPath() + "/MainMenu");
 
                 } catch (Exception ex){
                     System.out.println(ex);
                 }
-            } 
+            
         }              
-
+    }
     // <editor-fold defaultstate="collapsed" desc="HttpServlet methods. Click on the + sign on the left to edit the code.">
     /**
      * Handles the HTTP <code>GET</code> method.

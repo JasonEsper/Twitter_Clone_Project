@@ -8,6 +8,10 @@
         <title>Discount Twitter</title>
     </head>
     <body>
+        
+        <a href="MainMenu">Main Menu</a>
+        
+        
         <h2>Users</h2>
         <table>
             <tr>

@@ -34,7 +34,9 @@ public class Login extends HttpServlet {
 
                     if(UserModel.login(user)){
                         HttpSession session = request.getSession();
-                        session.setAttribute("username", username);
+                        User newUser = UserModel.getUser(username);
+                        session.setAttribute("id", newUser.getId());
+                        session.setAttribute("username", newUser.getUsername());
                         response.sendRedirect("MainMenu");
                     } else {
                         String ex = "Invalid username or password.";

@@ -132,23 +132,16 @@ public class TweetModel {
         return tweets;
     }
     
-    public static void likeTweet(Tweet tweet){
-        try{            
-            Connection connection = DatabaseConnection.getConnection();
-                        
-            String query = "update tweet set likes = ? "
-                + " where id = ? ";
-           
-            PreparedStatement statement = connection.prepareStatement(query);
+    public static void likeTweet(int tweetId) {
+        try (Connection connection = DatabaseConnection.getConnection()) {
             
-            statement.setInt(1, tweet.getLikes()); 
-            statement.setInt(2, tweet.getId());       
-            statement.execute();
-            statement.close();
-            connection.close();
-        } catch ( Exception ex ){
+            String query = "update tweet set likes = likes + 1 where id = ?";
+            PreparedStatement statement = connection.prepareStatement(query);
+            statement.setInt(1, tweetId);
+            statement.executeUpdate();
+            
+        } catch (Exception ex) {
             System.out.println(ex);
         }
     }
-    
 }
