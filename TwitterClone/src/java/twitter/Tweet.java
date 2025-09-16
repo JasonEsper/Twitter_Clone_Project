@@ -8,6 +8,7 @@ public class Tweet {
     private Timestamp timestamp;
     private int user_id;
     private int likes;
+    private String filename;
 
     public Tweet(int id, String text, Timestamp timestamp, int user_id) {
         this.id = id;
@@ -28,6 +29,15 @@ public class Tweet {
         this.timestamp = timestamp;
         this.user_id = user_id;
         this.likes = likes;
+    }
+    
+    public Tweet(int id, String text, Timestamp timestamp, int user_id, int likes, String filename) {
+        this.id = id;
+        this.text = text;
+        this.timestamp = timestamp;
+        this.user_id = user_id;
+        this.likes = likes;
+        this.filename = filename;
     }
 
     public int getId() {
@@ -52,6 +62,14 @@ public class Tweet {
 
     public void setLikes(int likes) {
         this.likes = likes;
+    }
+
+    public String getFilename() {
+        return filename;
+    }
+
+    public void setFilename(String filename) {
+        this.filename = filename;
     }
     
 }
