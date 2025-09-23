@@ -1,26 +1,32 @@
 package twitter;
 
 import java.io.IOException;
-import java.util.List;
+import java.util.ArrayList;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
+import javax.servlet.http.HttpSession;
 
 
 public class MainMenu extends HttpServlet {
 
     protected void processRequest(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
-
-        if(!Login.ensureUserIsLoggedIn(request)){
-            request.setAttribute("message","You must login");
-            response.sendRedirect("Login");
-            return;
-        } 
-        List<Tweet> tweets = TweetModel.getTweets();
-        request.setAttribute("tweets", tweets);
-        response.setContentType("text/html;charset=UTF-8");
+            response.setContentType("text/html;charset=UTF-8");
+            
+            if(!Login.ensureUserIsLoggedIn(request)){
+                request.setAttribute("message","You must login");
+                response.sendRedirect("Login");
+                return;
+            } 
+        
+            HttpSession session = request.getSession();
+            int currentUserId = (Integer) session.getAttribute("id");
+            
+            ArrayList<Tweet> tweets = TweetModel.getTweetsYouFollow(currentUserId);
+            request.setAttribute("tweets", tweets);
+            
         request.getRequestDispatcher("/mainMenu.jsp").forward(request, response);
    }
 

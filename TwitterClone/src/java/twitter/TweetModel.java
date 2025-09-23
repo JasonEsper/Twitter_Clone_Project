@@ -79,8 +79,9 @@ public class TweetModel {
                 Timestamp timestamp = results.getTimestamp("timestamp");
                 Integer user_id = results.getInt("user_id");
                 int likes = results.getInt("likes");
+                String filename = results.getString("filename");
                 
-                Tweet tweet = new Tweet(id, text, timestamp, user_id, likes);
+                Tweet tweet = new Tweet(id, text, timestamp, user_id, likes, filename);
                                 
                 tweets.add(tweet);
             }

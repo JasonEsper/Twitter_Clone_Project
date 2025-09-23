@@ -7,6 +7,7 @@ public class User implements Serializable {
     private String username;
     private String password;
     private String filename;
+    private boolean followed;
 
     public User(int id, String username, String password) {
         this(id, username, password, null);
@@ -37,6 +38,14 @@ public class User implements Serializable {
 
     public void setFilename(String filename) {
         this.filename = filename;
+    }
+
+    public boolean isFollowed() {
+        return followed;
+    }
+
+    public void setFollowed(boolean followed) {
+        this.followed = followed;
     }
     
 }

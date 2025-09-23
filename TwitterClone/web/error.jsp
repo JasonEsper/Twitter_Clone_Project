@@ -7,6 +7,14 @@
     </head>
     <body>
         <h1>Something Went Wrong</h1>
+        <br>
+        <a href="MainMenu">Home</a> |
+        <a href="Profile">My Profile</a> |
+        <a href="AllUsers">View All Users</a>
+        <br>
+        <br>
+        <br>
+         
         <p>Error: ${error}</p>
     </body>
 </html>

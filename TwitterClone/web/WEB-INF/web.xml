@@ -33,12 +33,28 @@
         <servlet-class>twitter.TweetModel</servlet-class>
     </servlet>
     <servlet>
-        <servlet-name>AllUsersPage</servlet-name>
-        <servlet-class>twitter.AllUsersPage</servlet-class>
-    </servlet>
-    <servlet>
         <servlet-name>LikeTweet</servlet-name>
         <servlet-class>twitter.LikeTweet</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>PostPic</servlet-name>
+        <servlet-class>twitter.PostPic</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>GetTweetImage</servlet-name>
+        <servlet-class>twitter.GetTweetImage</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>FollowUser</servlet-name>
+        <servlet-class>twitter.FollowUser</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>UnfollowUser</servlet-name>
+        <servlet-class>twitter.UnfollowUser</servlet-class>
+    </servlet>
+    <servlet>
+        <servlet-name>AllUsers</servlet-name>
+        <servlet-class>twitter.AllUsers</servlet-class>
     </servlet>
     <servlet-mapping>
         <servlet-name>Twitter</servlet-name>
@@ -73,12 +89,28 @@
         <url-pattern>/TweetModel</url-pattern>
     </servlet-mapping>
     <servlet-mapping>
-        <servlet-name>AllUsersPage</servlet-name>
-        <url-pattern>/AllUsersPage</url-pattern>
-    </servlet-mapping>
-    <servlet-mapping>
         <servlet-name>LikeTweet</servlet-name>
         <url-pattern>/LikeTweet</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>PostPic</servlet-name>
+        <url-pattern>/PostPic</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>GetTweetImage</servlet-name>
+        <url-pattern>/GetTweetImage</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>FollowUser</servlet-name>
+        <url-pattern>/FollowUser</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>UnfollowUser</servlet-name>
+        <url-pattern>/UnfollowUser</url-pattern>
+    </servlet-mapping>
+    <servlet-mapping>
+        <servlet-name>AllUsers</servlet-name>
+        <url-pattern>/AllUsers</url-pattern>
     </servlet-mapping>
     <session-config>
         <session-timeout>

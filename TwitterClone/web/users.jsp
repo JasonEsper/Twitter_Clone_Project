@@ -8,9 +8,13 @@
         <title>Discount Twitter</title>
     </head>
     <body>
-        
-        <a href="MainMenu">Main Menu</a>
-        
+        <br>
+        <a href="MainMenu">Home</a> |
+        <a href="Profile">My Profile</a> |
+        <a href="AllUsers">View All Users</a>
+        <br>
+        <br>
+        <br>
         
         <h2>Users</h2>
         <table>

@@ -1,6 +1,7 @@
 package twitter;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import javax.servlet.ServletException;
 import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
@@ -18,10 +19,18 @@ public class Profile extends HttpServlet {
                 }
                 
                 HttpSession session = request.getSession();
-                String username = (String)session.getAttribute("username");
-                User user = UserModel.getUser(username);
+                int currentUserId = (Integer) session.getAttribute("id");
+                String anotherUserId = request.getParameter("userId");
+                int profileUserId = (anotherUserId != null) ? Integer.parseInt(anotherUserId) : currentUserId;
                 
-                request.setAttribute("filename", user.getFilename());
+                User profileUser = UserModel.getUserById(profileUserId);
+                
+                request.setAttribute("username", profileUser.getUsername());
+                request.setAttribute("filename", profileUser.getFilename());
+                
+                ArrayList<Tweet> tweets = TweetModel.getUserTweets(profileUserId);
+                
+                request.setAttribute("tweets", tweets);
 
         String url = "/profile.jsp";
         getServletContext().getRequestDispatcher(url).forward(request, response);
